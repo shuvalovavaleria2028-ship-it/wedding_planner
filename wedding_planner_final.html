@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадебный визуал-планнер • Валерия & Михаил • 27.02.2027</title>
+<style>
+  :root {
+    --ivory: #FAF6F0;
+    --ivory-dark: #EFE8DC;
+    --olive: #6B7852;
+    --olive-light: #8C9972;
+    --khaki: #4D573B;
+    --khaki-dark: #363E29;
+    --gold: #C8A96E;
+    --text: #2C2F26;
+    --muted: #6C7064;
+    --card-bg: #FFFFFF;
+    --border: #E2DACD;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--khaki-dark) 0%, var(--khaki) 60%, var(--olive) 100%);
+    color: var(--ivory);
+    padding: 28px 20px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(54, 62, 41, 0.2);
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  header .meta {
+    font-size: 14px;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+  }
+  .palette-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.12);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.8);
+    display: inline-block;
+  }
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 12px;
+    background: var(--ivory-dark);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav.tabs button {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 24px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav.tabs button:hover {
+    border-color: var(--olive);
+  }
+  nav.tabs button.active {
+    background: var(--khaki);
+    color: #fff;
+    border-color: var(--khaki);
+    box-shadow: 0 2px 8px rgba(77,87,59,0.25);
+  }
+  .container {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(44,47,38,0.04);
+  }
+  .card h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--khaki-dark);
+    margin-bottom: 8px;
+  }
+  .card p.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .ctrl-btn {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ctrl-btn.on {
+    background: var(--olive);
+    color: #fff;
+    border-color: var(--olive);
+  }
+  .stage-wrap {
+    background: #F4EFE6;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  svg.scene {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+  .info-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--ivory);
+    border-left: 4px solid var(--olive);
+    border-radius: 8px;
+    font-size: 13.5px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .checklist-group h3 {
+    font-size: 15px;
+    color: var(--khaki);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-item input { margin-top: 3px; accent-color: var(--olive); width: 16px; height: 16px; }
+  .chk-item.done span { text-decoration: line-through; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .badge-ok { background: #E3EDD9; color: #365314; }
+  .badge-plan { background: #F3EAD8; color: #7C5818; }
+
+  .ref-block {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    background: var(--ivory);
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 14px;
+  }
+  .ref-block img {
+    max-width: 220px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+  }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Валерия &amp; Михаил • 27.02.2027</h1>
+  <div class="meta">Единый визуальный концепт свадьбы • Ресторан «Сабадури» (Тейковский район) • 22–30 гостей</div>
+  <div class="palette-bar">
+    <span>Палитра:</span>
+    <span class="swatch" style="background:#FAF6F0;" title="Айвори"></span> Айвори
+    <span class="swatch" style="background:#7A875C;" title="Олива"></span> Олива
+    <span class="swatch" style="background:#4D573B;" title="Хаки"></span> Хаки
+    <span class="swatch" style="background:#C8A96E;" title="Тёплое золото / Жемчуг"></span> Жемчуг и тёплое золото
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="openTab('presidium', this)">1. Президиум и окна</button>
+  <button onclick="openTab('tables', this)">2. Сервировка столов</button>
+  <button onclick="openTab('photozone', this)">3. Фотозона (2×2 м)</button>
+  <button onclick="openTab('welcome', this)">4. Welcome-зона</button>
+  <button onclick="openTab('plan', this)">5. План зала (22–30 чел.)</button>
+  <button onclick="openTab('checklist', this)">6. Сводный чек-лист</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== 1. ПРЕЗИДИУМ ==================== -->
+  <section id="tab-presidium" class="tab-panel active">
+    <div class="card">
+      <h2>Стол молодожёнов на фоне панорамных окон</h2>
+      <p class="subtitle">Сравните два варианта фасада стола и проверьте, нужна ли неоновая вывеска «Всё начинается с любви» над головами или лучше оставить чистые панорамные окна.</p>
+      
+      <div class="controls">
+        <button class="ctrl-btn on" id="btn-p-bows" onclick="setPresidiumFront('bows')">Фасад: Цитата + бантики олива</button>
+        <button class="ctrl-btn" id="btn-p-pearls" onclick="setPresidiumFront('pearls')">Фасад: Цитата + жемчуг</button>
+        <button class="ctrl-btn" id="btn-p-neon" onclick="toggleLayer('p-neon', this)">Неон «Всё начинается с любви» (проверка)</button>
+        <button class="ctrl-btn on" id="btn-p-curtains" onclick="toggleLayer('p-curtains', this)">Лёгкие шторы по бокам окон</button>
+        <button class="ctrl-btn on" id="btn-p-candles" onclick="toggleLayer('p-candles', this)">Напольные свечи</button>
+        <button class="ctrl-btn on" id="btn-p-top" onclick="toggleLayer('p-top', this)">Декор столешницы (лампа, поднос, подсвечники)</button>
+      </div>
+
+      <div class="stage-wrap">
+        <svg class="scene" viewBox="0 0 900 470">
+          <!-- Фон панорамных окон Сабадури -->
+          <defs>
+            <linearGradient id="skyWin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DCE5EB"/>
+              <stop offset="65%" stop-color="#EAECE6"/>
+              <stop offset="100%" stop-color="#D4DDD2"/>
+            </linearGradient>
+            <linearGradient id="floorWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C8B9A6"/>
+              <stop offset="100%" stop-color="#9E8D78"/>
+            </linearGradient>
+            <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Окна -->
+          <rect x="40" y="15" width="820" height="335" fill="url(#skyWin)" rx="6"/>
+          <!-- Зимний пейзаж за окном (лёгкий силуэт деревьев) -->
+          <path d="M40 290 Q180 245 320 285 T620 275 T860 295 L860 350 L40 350 Z" fill="#C2CEC0" opacity="0.55"/>
+          <!-- Переплёты панорамных окон -->
+          <g stroke="#2F3530" stroke-width="6" fill="none">
+            <rect x="40" y="15" width="820" height="335"/>
+            <line x1="245" y1="15" x2="245" y2="350"/>
+            <line x1="450" y1="15" x2="450" y2="350"/>
+            <line x1="655" y1="15" x2="655" y2="350"/>
+            <line x1="40" y1="125" x2="860" y2="125" stroke-width="4"/>
+            <line x1="40" y1="240" x2="860" y2="240" stroke-width="4"/>
+          </g>
+
+          <!-- Лёгкие белые шторы по бокам -->
+          <g id="p-curtains">
+            <rect x="45" y="18" width="110" height="332" fill="#FAF6F0" opacity="0.88"/>
+            <path d="M65 18 V350 M90 18 V350 M115 18 V350 M140 18 V350" stroke="#E5DEC9" stroke-width="2"/>
+            <rect x="745" y="18" width="110" height="332" fill="#FAF6F0" opacity="0.88"/>
+            <path d="M765 18 V350 M790 18 V350 M815 18 V350 M840 18 V350" stroke="#E5DEC9" stroke-width="2"/>
+          </g>
+
+          <!-- Неоновая вывеска (по умолчанию выключена, так как спорит с текстом на столе) -->
+          <g id="p-neon" style="display:none;" filter="url(#neonGlow)">
+            <text x="450" y="95" text-anchor="middle" fill="#FFF7E2" stroke="#F5C96B" stroke-width="1" font-family="Georgia, serif" font-style="italic" font-size="25">
+              Всё начинается с любви
+            </text>
+          </g>
+
+          <!-- Пол -->
+          <rect x="0" y="350" width="900" height="120" fill="url(#floorWood)"/>
+
+          <!-- Стулья молодожёнов за столом -->
+          <g fill="#EAE3D5" stroke="#B8AE9C" stroke-width="2">
+            <rect x="330" y="215" width="75" height="65" rx="22"/>
+            <rect x="495" y="215" width="75" height="65" rx="22"/>
+          </g>
+
+          <!-- Стол молодожёнов (основа айвори) -->
+          <rect x="240" y="265" width="420" height="145" fill="#FAF6F0" stroke="#DDD3C2" stroke-width="2" rx="4"/>
+          <!-- Складки ткани айвори -->
+          <path d="M265 265 V410 M295 265 V410 M605 265 V410 M635 265 V410" stroke="#EAE1D0" stroke-width="2"/>
+
+          <!-- ЛЕВАЯ ПОЛОВИНА: Заказанное полотно хаки с печатью текста -->
+          <g id="p-quote">
+            <rect x="260" y="265" width="190" height="148" fill="#556141" rx="2"/>
+            <path d="M275 265 Q280 340 272 413 M435 265 Q430 340 438 413" stroke="#424C32" stroke-width="2" fill="none"/>
+            <text x="275" y="290" fill="#FAF6F0" font-family="Georgia, serif" font-style="italic" font-size="13">Любовь</text>
+            <text x="275" y="305" fill="#FAF6F0" font-family="Georgia, serif" font-size="9.2">долготерпит, милосердствует,</text>
+            <text x="275" y="317" fill="#FAF6F0" font-family="Georgia, serif" font-size="9.2">любовь не завидует, любовь</text>
+            <text x="275" y="329" fill="#FAF6F0" font-family="Georgia, serif" font-size="9.2">не превозносится, не гордится...</text>
+            <text x="275" y="341" fill="#FAF6F0" font-family="Georgia, serif" font-size="9.2">всё покрывает, всему верит,</text>
+            <text x="275" y="353" fill="#FAF6F0" font-family="Georgia, serif" font-size="9.2">всего надеется, всё переносит.</text>
+            <text x="275" y="370" fill="#FAF6F0" font-family="Georgia, serif" font-style="italic" font-size="10.5">Любовь никогда не перестаёт...</text>
+            <text x="275" y="388" fill="#E6DEC8" font-family="Georgia, serif" font-size="8.5">Валерия и Михаил • 27.02.2027</text>
+          </g>
+
+          <!-- ПРАВАЯ ПОЛОВИНА ВАРИАНТ А: Драпировка айвори и бантики олива -->
+          <g id="p-front-bows">
+            <path d="M450 275 Q505 325 560 275" stroke="#E2D8C7" stroke-width="3" fill="none"/>
+            <path d="M475 315 Q540 365 620 310" stroke="#E2D8C7" stroke-width="3" fill="none"/>
+            <!-- Бантики олива -->
+            <g fill="#6B7852">
+              <path d="M480 285 L470 278 L473 288 L470 296 L480 288 L490 296 L487 288 L490 278 Z"/>
+              <path d="M478 288 L474 312 M482 288 L486 312" stroke="#6B7852" stroke-width="2.5"/>
+              <path d="M565 280 L555 273 L558 283 L555 291 L565 283 L575 291 L572 283 L575 273 Z"/>
+              <path d="M563 283 L559 307 M567 283 L571 307" stroke="#6B7852" stroke-width="2.5"/>
+              <path d="M535 335 L525 328 L528 338 L525 346 L535 338 L545 346 L542 338 L545 328 Z"/>
+              <path d="M533 338 L529 362 M537 338 L541 362" stroke="#6B7852" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <!-- ПРАВАЯ ПОЛОВИНА ВАРИАНТ Б: Каскад жемчужных нитей -->
+          <g id="p-front-pearls" style="display:none;">
+            <path d="M452 268 Q520 355 645 270" stroke="#FFFDF9" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+            <path d="M452 272 Q530 385 648 285" stroke="#F4EFE4" stroke-width="3.5" stroke-dasharray="1 5" stroke-linecap="round" fill="none"/>
+            <path d="M452 275 Q505 405 595 395" stroke="#FFFDF9" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Декор столешницы президиума -->
+          <g id="p-top">
+            <!-- Зеркальный поднос в левом углу с вазочками и цветами -->
+            <ellipse cx="295" cy="264" rx="44" ry="7" fill="#C7D4D8" stroke="#8FA1A6" stroke-width="1.5"/>
+            <rect x="275" y="246" width="12" height="18" rx="3" fill="#E6F0F2" stroke="#9CB0B5"/>
+            <rect x="292" y="242" width="14" height="22" rx="3" fill="#E6F0F2" stroke="#9CB0B5"/>
+            <circle cx="281" cy="242" r="7" fill="#FFFFFF"/>
+            <circle cx="299" cy="237" r="9" fill="#FFFFFF"/>
+            <circle cx="290" cy="240" r="6" fill="#8C9972"/>
+            <!-- Стеклянная настольная лампа рядом -->
+            <rect x="336" y="236" width="4" height="28" fill="#C8A96E"/>
+            <ellipse cx="338" cy="264" rx="9" ry="3" fill="#C8A96E"/>
+            <polygon points="326,236 350,236 345,220 331,220" fill="#FFF8E7" stroke="#D8C8A8"/>
+            <circle cx="338" cy="230" r="14" fill="#FFE6A3" opacity="0.35"/>
+            <!-- Золотые металлические подсвечники разной высоты справа -->
+            <g stroke="#C8A96E" stroke-width="2.5">
+              <line x1="575" y1="264" x2="575" y2="236"/>
+              <line x1="595" y1="264" x2="595" y2="226"/>
+              <line x1="615" y1="264" x2="615" y2="242"/>
+            </g>
+            <g fill="#FAF6F0">
+              <rect x="573" y="218" width="4" height="18"/>
+              <rect x="593" y="206" width="4" height="20"/>
+              <rect x="613" y="226" width="4" height="16"/>
+            </g>
+            <g fill="#FFB84D">
+              <circle cx="575" cy="215" r="3"/>
+              <circle cx="595" cy="203" r="3"/>
+              <circle cx="615" cy="223" r="3"/>
+            </g>
+            <!-- Жемчужные бусы по краю столешницы -->
+            <path d="M245 268 Q350 282 450 268 Q550 282 655 268" stroke="#FFFDF8" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Напольные свечи в цилиндрах у основания -->
+          <g id="p-candles">
+            <g fill="#FFFFFF" fill-opacity="0.6" stroke="#B6C2C4">
+              <rect x="210" y="375" width="18" height="38" rx="2"/>
+              <rect x="234" y="385" width="16" height="28" rx="2"/>
+              <rect x="652" y="382" width="16" height="31" rx="2"/>
+              <rect x="674" y="372" width="18" height="41" rx="2"/>
+            </g>
+            <g fill="#FAF3E3">
+              <rect x="213" y="386" width="12" height="26"/>
+              <rect x="237" y="394" width="10" height="18"/>
+              <rect x="655" y="392" width="10" height="20"/>
+              <rect x="677" y="384" width="12" height="28"/>
+            </g>
+            <g fill="#FFA726">
+              <circle cx="219" cy="383" r="3"/>
+              <circle cx="242" cy="391" r="2.5"/>
+              <circle cx="660" cy="389" r="2.5"/>
+              <circle cx="683" cy="381" r="3"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="info-box">
+        <strong>Рекомендация по вывеске:</strong> Включите и выключите кнопку <em>«Неон "Всё начинается с любви"»</em> выше — видно, что на фоне панорамных окон «Сабадури» без неона композиция дышит свободнее, а главная цитата <em>«Любовь долготерпит...»</em> на столе остаётся единственным смысловым центром.
+      </div>
+
+      <div class="ref-block"><img src="data:image/jpeg;base64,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" onclick="openLightbox(this.src)" alt="Референс окна"><div><strong>Ваш референс президиума на фоне панорамных окон:</strong><br><span style="font-size:13px;color:var(--muted);">Лёгкие вертикальные портьеры по краям оконного проёма, открытый вид на природу, драпировка ткани на столе и свечи у основания. (Нажмите на фото для увеличения).</span></div></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. СЕРВИРОВКА СТОЛОВ ==================== -->
+  <section id="tab-tables" class="tab-panel">
+    <div class="card">
+      <h2>Сервировка столов (ритм композиции)</h2>
+      <p class="subtitle">Скатерть айвори → оливковый раннер → зеркальный поднос с узорными вазочками и белыми цветами → чайная свеча → стеклянная лампа → чайная свеча → следующий поднос.</p>
+
+      <div class="controls">
+        <button class="ctrl-btn on" id="btn-t-long" onclick="setTableMode('long')">1 общий стол (22–30 чел.)</button>
+        <button class="ctrl-btn" id="btn-t-three" onclick="setTableMode('three')">3 отдельных стола (по 8–10 чел.)</button>
+        <button class="ctrl-btn on" onclick="toggleLayer('t-pearls', this)">Жемчужные бусы вдоль дорожки</button>
+        <button class="ctrl-btn" onclick="toggleEvening(this)">Вечерний тёплый свет ламп</button>
+      </div>
+
+      <div class="stage-wrap" id="table-stage" style="transition: background 0.3s;">
+        <svg class="scene" viewBox="0 0 900 380">
+          <!-- Вид сверху/в перспективе на сервировку -->
+          <!-- Стол айвори -->
+          <rect x="40" y="65" width="820" height="250" rx="14" fill="#FAF6F0" stroke="#DCD2C0" stroke-width="2"/>
+          <!-- Оливковая дорожка (раннер) по центру -->
+          <rect x="40" y="155" width="820" height="70" fill="#6B7852" opacity="0.9"/>
+          <path d="M40 163 Q240 158 450 164 T860 160 M40 217 Q260 222 470 216 T860 220" stroke="#535F3E" stroke-width="2" fill="none"/>
+
+          <!-- Жемчужные бусы вдоль дорожки -->
+          <g id="t-pearls">
+            <path d="M55 172 Q180 150 310 175 T580 170 T845 176" stroke="#FFFDF9" stroke-width="4.5" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>
+            <path d="M55 208 Q200 228 350 205 T630 212 T845 204" stroke="#FFFDF9" stroke-width="4.5" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Ритм центрального декора: Поднос 1 -> Свеча -> Лампа -> Свеча -> Поднос 2 -> Свеча -> Лампа -> Свеча -> Поднос 3 -->
+          <!-- Поднос 1 (x=130) -->
+          <g transform="translate(130, 190)">
+            <circle r="32" fill="#D5E2E6" stroke="#8FA3A8" stroke-width="2"/>
+            <circle cx="-10" cy="-8" r="10" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="11" cy="-6" r="11" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="0" cy="11" r="9" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="-2" cy="-2" r="6" fill="#8C9972"/>
+          </g>
+          <!-- Чайная свеча 1 (x=220) -->
+          <g transform="translate(220, 190)">
+            <circle r="10" fill="#E8F1F2" stroke="#9DB0B5"/>
+            <circle r="5" fill="#FFB74D"/>
+          </g>
+          <!-- Стеклянная настольная лампа 1 (x=310) -->
+          <g transform="translate(310, 190)">
+            <circle class="lamp-glow" r="34" fill="#FFD56B" opacity="0.22"/>
+            <circle r="17" fill="#FFF7E0" stroke="#C8A96E" stroke-width="2"/>
+            <circle r="5" fill="#C8A96E"/>
+          </g>
+          <!-- Чайная свеча 2 (x=395) -->
+          <g transform="translate(395, 190)">
+            <circle r="10" fill="#E8F1F2" stroke="#9DB0B5"/>
+            <circle r="5" fill="#FFB74D"/>
+          </g>
+          <!-- Поднос 2 (x=485) -->
+          <g transform="translate(485, 190)">
+            <circle r="32" fill="#D5E2E6" stroke="#8FA3A8" stroke-width="2"/>
+            <circle cx="-11" cy="-7" r="10" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="10" cy="-8" r="11" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="2" cy="10" r="9" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="0" cy="0" r="6" fill="#8C9972"/>
+          </g>
+          <!-- Чайная свеча 3 (x=575) -->
+          <g transform="translate(575, 190)">
+            <circle r="10" fill="#E8F1F2" stroke="#9DB0B5"/>
+            <circle r="5" fill="#FFB74D"/>
+          </g>
+          <!-- Стеклянная настольная лампа 2 (x=665) -->
+          <g transform="translate(665, 190)">
+            <circle class="lamp-glow" r="34" fill="#FFD56B" opacity="0.22"/>
+            <circle r="17" fill="#FFF7E0" stroke="#C8A96E" stroke-width="2"/>
+            <circle r="5" fill="#C8A96E"/>
+          </g>
+          <!-- Чайная свеча 4 (x=745) -->
+          <g transform="translate(745, 190)">
+            <circle r="10" fill="#E8F1F2" stroke="#9DB0B5"/>
+            <circle r="5" fill="#FFB74D"/>
+          </g>
+          <!-- Поднос 3 (x=815) -->
+          <g transform="translate(815, 190)">
+            <circle r="26" fill="#D5E2E6" stroke="#8FA3A8" stroke-width="2"/>
+            <circle cx="-7" cy="-5" r="8" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="8" cy="5" r="9" fill="#FFFFFF" stroke="#E5DEC9"/>
+            <circle cx="0" cy="0" r="5" fill="#8C9972"/>
+          </g>
+
+          <!-- Тарелки и бокалы гостей сверху и снизу -->
+          <g fill="#FFFFFF" stroke="#CFC6B6" stroke-width="1.5">
+            <!-- Верхний ряд -->
+            <circle cx="130" cy="108" r="22"/><circle cx="130" cy="108" r="15"/>
+            <circle cx="260" cy="108" r="22"/><circle cx="260" cy="108" r="15"/>
+            <circle cx="390" cy="108" r="22"/><circle cx="390" cy="108" r="15"/>
+            <circle cx="520" cy="108" r="22"/><circle cx="520" cy="108" r="15"/>
+            <circle cx="650" cy="108" r="22"/><circle cx="650" cy="108" r="15"/>
+            <circle cx="780" cy="108" r="22"/><circle cx="780" cy="108" r="15"/>
+            <!-- Нижний ряд -->
+            <circle cx="130" cy="272" r="22"/><circle cx="130" cy="272" r="15"/>
+            <circle cx="260" cy="272" r="22"/><circle cx="260" cy="272" r="15"/>
+            <circle cx="390" cy="272" r="22"/><circle cx="390" cy="272" r="15"/>
+            <circle cx="520" cy="272" r="22"/><circle cx="520" cy="272" r="15"/>
+            <circle cx="650" cy="272" r="22"/><circle cx="650" cy="272" r="15"/>
+            <circle cx="780" cy="272" r="22"/><circle cx="780" cy="272" r="15"/>
+          </g>
+          <!-- Разделители для режима 3 столов -->
+          <g id="t-splits" style="display:none;">
+            <rect x="315" y="55" width="18" height="270" fill="#F4EFE6"/>
+            <rect x="585" y="55" width="18" height="270" fill="#F4EFE6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info-box" id="table-note">
+        <strong>Формат 1 общего стола:</strong> Декор выстраивается в единую непрерывную линию длиной около 6–7 метров: 4–5 зеркальных подносов с цветами чередуются с 3–4 стеклянными лампами и 6–8 чайными свечами.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ФОТОЗОНА ==================== -->
+  <section id="tab-photozone" class="tab-panel">
+    <div class="card">
+      <h2>Фотозона / Постановочная выездная регистрация (угол зала)</h2>
+      <p class="subtitle">Стойка 2×2 м (от друзей) • Фоновый микровелюр хаки • Асимметричная драпировка кружевом айвори • Крупные DIY-бусы из перламутровых шаров и насыпные свечи.</p>
+
+      <div class="controls">
+        <button class="ctrl-btn on" id="btn-pz-dir" onclick="flipPhotozone()">Направление кружева: слева направо</button>
+        <button class="ctrl-btn on" onclick="toggleLayer('pz-small-beads', this)">Добавить мелкие жемчужные нити</button>
+        <button class="ctrl-btn on" onclick="toggleLayer('pz-candles', this)">Насыпные свечи по краям</button>
+      </div>
+
+      <div class="stage-wrap">
+        <svg class="scene" viewBox="0 0 900 440">
+          <rect x="0" y="0" width="900" height="365" fill="#EFEAE1"/>
+          <rect x="0" y="365" width="900" height="75" fill="#B6A590"/>
+
+          <!-- Стойка 2x2 метра (центр x=450, ширина 320, высота 320) -->
+          <rect x="286" y="42" width="328" height="323" fill="none" stroke="#2D302C" stroke-width="6"/>
+          <!-- Ткань микровелюр цвета хаки -->
+          <rect x="290" y="46" width="320" height="319" fill="#4D573B"/>
+          <!-- Вертикальные складки велюра -->
+          <g stroke="#3B432D" stroke-width="3" opacity="0.7">
+            <line x1="325" y1="46" x2="322" y2="365"/>
+            <line x1="365" y1="46" x2="368" y2="365"/>
+            <line x1="410" y1="46" x2="407" y2="365"/>
+            <line x1="455" y1="46" x2="458" y2="365"/>
+            <line x1="500" y1="46" x2="496" y2="365"/>
+            <line x1="545" y1="46" x2="548" y2="365"/>
+            <line x1="585" y1="46" x2="582" y2="365"/>
+          </g>
+
+          <!-- Переключаемая композиция кружева и бус -->
+          <g id="pz-decor-group">
+            <!-- Кружево айвори слева направо -->
+            <path d="M290 46 Q410 215 610 155 L610 225 Q390 275 290 135 Z" fill="#FAF6F0" opacity="0.86" stroke="#E5DEC9" stroke-width="2"/>
+            <!-- Крупные DIY-бусы из перламутровых шаров (справа налево) -->
+            <path d="M595 48 Q470 255 305 185" stroke="#FFFDF9" stroke-width="14" stroke-dasharray="1 18" stroke-linecap="round" fill="none"/>
+            <path d="M575 48 Q450 285 300 225" stroke="#F4EFE4" stroke-width="12" stroke-dasharray="1 16" stroke-linecap="round" fill="none"/>
+            <!-- Мелкие бусы -->
+            <g id="pz-small-beads">
+              <path d="M555 48 Q435 305 295 255" stroke="#FFFDF9" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>
+              <path d="M605 48 Q510 230 330 165" stroke="#FFFDF9" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>
+            </g>
+          </g>
+
+          <!-- Насыпные свечи в высоких колбах по краям -->
+          <g id="pz-candles">
+            <g fill="#FFFFFF" fill-opacity="0.65" stroke="#B6C2C4">
+              <rect x="235" y="310" width="20" height="55" rx="2"/>
+              <rect x="260" y="328" width="18" height="37" rx="2"/>
+              <rect x="622" y="325" width="18" height="40" rx="2"/>
+              <rect x="646" y="305" width="20" height="60" rx="2"/>
+            </g>
+            <g fill="#FAF6F0">
+              <rect x="238" y="322" width="14" height="42"/>
+              <rect x="263" y="338" width="12" height="26"/>
+              <rect x="625" y="335" width="12" height="29"/>
+              <rect x="649" y="318" width="14" height="46"/>
+            </g>
+            <g fill="#FFA726">
+              <circle cx="245" cy="319" r="3.5"/>
+              <circle cx="269" cy="335" r="3"/>
+              <circle cx="631" cy="332" r="3"/>
+              <circle cx="656" cy="315" r="3.5"/>
+            </g>
+          </g>
+
+          <text x="450" y="28" text-anchor="middle" fill="#6C7064" font-size="13">Размер каркаса: 200 × 200 см (угол зала)</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. WELCOME-ЗОНА ==================== -->
+  <section id="tab-welcome" class="tab-panel">
+    <div class="card">
+      <h2>Welcome-зона (входная группа)</h2>
+      <p class="subtitle">Купленное зеркало 160×50 см в чёрной металлической раме с наклейкой «B&amp;M Сегодня только о любви» + полотно на стойке + опциональные интерактивы.</p>
+
+      <div class="controls">
+        <button class="ctrl-btn on" onclick="toggleLayer('w-instax', this)">Столик: Книга пожеланий + Instax</button>
+        <button class="ctrl-btn" onclick="toggleLayer('w-easel', this)">Мольберт: Общая картина гостей</button>
+      </div>
+
+      <div class="stage-wrap">
+        <svg class="scene" viewBox="0 0 900 420">
+          <rect x="0" y="0" width="900" height="345" fill="#F2EDE4"/>
+          <rect x="0" y="345" width="900" height="75" fill="#C4B49E"/>
+
+          <!-- Тканевое полотно на стойке (слева) -->
+          <g transform="translate(260, 75)">
+            <rect x="0" y="0" width="145" height="270" fill="none" stroke="#2B2D2A" stroke-width="4"/>
+            <rect x="8" y="6" width="129" height="245" fill="#FAF6F0" stroke="#DFD6C5"/>
+            <text x="72" y="55" text-anchor="middle" fill="#4D573B" font-family="Georgia, serif" font-style="italic" font-size="16">Welcome</text>
+            <text x="72" y="82" text-anchor="middle" fill="#2C2F26" font-family="Georgia, serif" font-size="12">Валерия &amp; Михаил</text>
+            <text x="72" y="102" text-anchor="middle" fill="#6B7852" font-size="11">27.02.2027</text>
+          </g>
+
+          <!-- Купленное зеркало 160x50 см (центр) -->
+          <g transform="translate(435, 95)">
+            <rect x="0" y="0" width="88" height="250" rx="4" fill="#DCE6EA" stroke="#1E201E" stroke-width="5"/>
+            <line x1="12" y1="20" x2="45" y2="90" stroke="#FFFFFF" stroke-width="3" opacity="0.5"/>
+            <text x="44" y="55" text-anchor="middle" fill="#1E201E" font-family="Georgia, serif" font-size="15" font-weight="bold">B&amp;M</text>
+            <text x="44" y="74" text-anchor="middle" fill="#1E201E" font-size="8.5">Сегодня только</text>
+            <text x="44" y="85" text-anchor="middle" fill="#1E201E" font-size="8.5">о любви</text>
+            <text x="44" y="232" text-anchor="middle" fill="#4D573B" font-size="8">27.02.2027</text>
+          </g>
+
+          <!-- Композиция белых цветов у основания зеркала -->
+          <g transform="translate(415, 325)">
+            <circle cx="0" cy="10" r="16" fill="#FFFFFF"/>
+            <circle cx="18" cy="5" r="18" fill="#FAF6F0"/>
+            <circle cx="36" cy="12" r="14" fill="#FFFFFF"/>
+            <circle cx="15" cy="15" r="10" fill="#6B7852"/>
+          </g>
+
+          <!-- Столик с книгой пожеланий и Instax -->
+          <g id="w-instax" transform="translate(115, 225)">
+            <rect x="0" y="0" width="110" height="120" fill="#FAF6F0" stroke="#DCD2C0" rx="3"/>
+            <rect x="18" y="-10" width="34" height="10" fill="#6B7852" rx="2"/>
+            <rect x="64" y="-14" width="24" height="14" fill="#FFFFFF" stroke="#888" rx="3"/>
+            <text x="55" y="45" text-anchor="middle" fill="#6C7064" font-size="10">Книга пожеланий</text>
+            <text x="55" y="58" text-anchor="middle" fill="#6C7064" font-size="10">+ Instax</text>
+          </g>
+
+          <!-- Мольберт с общей картиной -->
+          <g id="w-easel" style="display:none;" transform="translate(620, 145)">
+            <line x1="55" y1="0" x2="15" y2="200" stroke="#8D7356" stroke-width="5"/>
+            <line x1="55" y1="0" x2="95" y2="200" stroke="#8D7356" stroke-width="5"/>
+            <rect x="15" y="30" width="80" height="105" fill="#FAF6F0" stroke="#C8B9A6" stroke-width="2"/>
+            <circle cx="42" cy="75" r="14" fill="#8C9972" opacity="0.7"/>
+            <circle cx="65" cy="90" r="16" fill="#C8A96E" opacity="0.6"/>
+            <text x="55" y="152" text-anchor="middle" fill="#6C7064" font-size="10">Общая картина</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ПЛАН ЗАЛА ==================== -->
+  <section id="tab-plan" class="tab-panel">
+    <div class="card">
+      <h2>Схема расположения зон в зале ресторана «Сабадури»</h2>
+      <p class="subtitle">Расчёт на 22–30 гостей: панорамные окна за спиной президиума, фотозона 2×2 м в углу зала, Welcome-зона у входа.</p>
+      <div class="stage-wrap">
+        <svg class="scene" viewBox="0 0 900 420">
+          <rect x="30" y="25" width="840" height="370" rx="12" fill="#FAF6F0" stroke="#BFB5A2" stroke-width="3"/>
+          <!-- Панорамные окна сверху -->
+          <rect x="160" y="21" width="580" height="10" fill="#8BB3C4"/>
+          <text x="450" y="48" text-anchor="middle" fill="#4D6B78" font-size="12" font-weight="bold">ПАНОРАМНЫЕ ОКНА РЕСТОРАНА «САБАДУРИ»</text>
+
+          <!-- Президиум -->
+          <rect x="350" y="70" width="200" height="48" rx="6" fill="#556141"/>
+          <text x="450" y="99" text-anchor="middle" fill="#FAF6F0" font-size="12">Президиум (Валерия &amp; Михаил)</text>
+
+          <!-- Фотозона 2x2 в углу -->
+          <g transform="translate(60, 55)">
+            <rect x="0" y="0" width="110" height="110" rx="8" fill="#E3EAD9" stroke="#6B7852" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="55" y="50" text-anchor="middle" fill="#363E29" font-size="11" font-weight="bold">Фотозона</text>
+            <text x="55" y="66" text-anchor="middle" fill="#4D573B" font-size="10">Стойка 2×2 м</text>
+          </g>
+
+          <!-- Гостевые столы (вариант 3 стола по 8-10 чел. для наглядности) -->
+          <g transform="translate(170, 210)">
+            <rect x="0" y="0" width="150" height="55" rx="8" fill="#FFFFFF" stroke="#6B7852" stroke-width="2"/>
+            <text x="75" y="32" text-anchor="middle" fill="#2C2F26" font-size="11">Стол 1 (8–10 чел.)</text>
+          </g>
+          <g transform="translate(375, 210)">
+            <rect x="0" y="0" width="150" height="55" rx="8" fill="#FFFFFF" stroke="#6B7852" stroke-width="2"/>
+            <text x="75" y="32" text-anchor="middle" fill="#2C2F26" font-size="11">Стол 2 (8–10 чел.)</text>
+          </g>
+          <g transform="translate(580, 210)">
+            <rect x="0" y="0" width="150" height="55" rx="8" fill="#FFFFFF" stroke="#6B7852" stroke-width="2"/>
+            <text x="75" y="32" text-anchor="middle" fill="#2C2F26" font-size="11">Стол 3 (8–10 чел.)</text>
+          </g>
+
+          <!-- Танцпол -->
+          <ellipse cx="450" cy="162" rx="130" ry="26" fill="#EFE8DC" stroke="#D5CBB8" stroke-dasharray="4 4"/>
+          <text x="450" y="166" text-anchor="middle" fill="#6C7064" font-size="11">Свободная зона / Танцпол</text>
+
+          <!-- Welcome-зона у входа -->
+          <g transform="translate(640, 305)">
+            <rect x="0" y="0" width="190" height="65" rx="8" fill="#F3EAD8" stroke="#C8A96E" stroke-width="2"/>
+            <text x="95" y="28" text-anchor="middle" fill="#5E4619" font-size="11" font-weight="bold">Welcome-зона у входа</text>
+            <text x="95" y="45" text-anchor="middle" fill="#6C7064" font-size="10">Зеркало 160×50 + Полотно</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. СВОДНЫЙ ЧЕК-ЛИСТ ==================== -->
+  <section id="tab-checklist" class="tab-panel">
+    <div class="card">
+      <h2>Интерактивный чек-лист подготовки декора</h2>
+      <p class="subtitle">Отмечайте готовые позиции прямо в файле (галочки сохраняются в браузере).</p>
+      <div class="grid-2">
+        <div class="checklist-group">
+          <h3><span class="badge badge-ok">Уже куплено / готово</span></h3>
+          <label class="chk-item"><input type="checkbox" checked><span>Напольное зеркало 160×50 см в чёрной раме (Welcome)</span></label>
+          <label class="chk-item"><input type="checkbox" checked><span>Наклейка на зеркало «B&amp;M Сегодня только о любви»</span></label>
+          <label class="chk-item"><input type="checkbox" checked><span>Тканевое полотно в Welcome-зону</span></label>
+          <label class="chk-item"><input type="checkbox" checked><span>Каркас / стойка 2×2 м для фотозоны (дают друзья)</span></label>
+          <label class="chk-item"><input type="checkbox" checked><span>Полотно хаки с печатью текста «Любовь долготерпит...» на президиум</span></label>
+        </div>
+        <div class="checklist-group">
+          <h3><span class="badge badge-plan">Докупить / подготовить</span></h3>
+          <label class="chk-item"><input type="checkbox"><span>Отрез микровелюра цвета хаки на стойку 2×2 м</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Кружевная ткань айвори для диагональной драпировки фотозоны</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Перламутровые шары для сухого бассейна + леска для DIY-бус</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Оливковые раннеры (дорожки) на гостевые столы</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Зеркальные подносы + маленькие узорные стеклянные вазочки</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Настольные стеклянные лампы с плиссированным абажуром (3–5 шт.)</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Подсвечники для чайных свечей + золотые высокие подсвечники на президиум</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Насыпные свечи в стеклянных колбах (фотозона + президиум)</span></label>
+          <label class="chk-item"><input type="checkbox"><span>Нити мелкого жемчуга (столы + фотозона + президиум)</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Увеличенное фото">
+</div>
+
+<script>
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleLayer(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isHidden = el.style.display === 'none';
+    el.style.display = isHidden ? '' : 'none';
+    btn.classList.toggle('on', isHidden);
+  }
+
+  function setPresidiumFront(mode) {
+    document.getElementById('p-front-bows').style.display = mode === 'bows' ? '' : 'none';
+    document.getElementById('p-front-pearls').style.display = mode === 'pearls' ? '' : 'none';
+    document.getElementById('btn-p-bows').classList.toggle('on', mode === 'bows');
+    document.getElementById('btn-p-pearls').classList.toggle('on', mode === 'pearls');
+  }
+
+  function setTableMode(mode) {
+    const splits = document.getElementById('t-splits');
+    const note = document.getElementById('table-note');
+    document.getElementById('btn-t-long').classList.toggle('on', mode === 'long');
+    document.getElementById('btn-t-three').classList.toggle('on', mode === 'three');
+    if (mode === 'three') {
+      splits.style.display = '';
+      note.innerHTML = '<strong>Формат 3 отдельных столов (по 8–10 гостей):</strong> На каждый стол ставится свой оливковый раннер, 2 зеркальных подноса с цветами, 1 стеклянная лампа по центру и 2–4 чайные свечи.';
+    } else {
+      splits.style.display = 'none';
+      note.innerHTML = '<strong>Формат 1 общего стола (22–30 гостей):</strong> Декор выстраивается в единую непрерывную линию: 4–5 зеркальных подносов с цветами чередуются с 3–4 стеклянными лампами и 6–8 чайными свечами.';
+    }
+  }
+
+  let evening = false;
+  function toggleEvening(btn) {
+    evening = !evening;
+    btn.classList.toggle('on', evening);
+    document.getElementById('table-stage').style.background = evening ? '#2C2823' : '#F4EFE6';
+    document.querySelectorAll('.lamp-glow').forEach(g => g.setAttribute('opacity', evening ? '0.65' : '0.22'));
+  }
+
+  let pzFlipped = false;
+  function flipPhotozone() {
+    pzFlipped = !pzFlipped;
+    const grp = document.getElementById('pz-decor-group');
+    const btn = document.getElementById('btn-pz-dir');
+    if (pzFlipped) {
+      grp.setAttribute('transform', 'translate(900, 0) scale(-1, 1)');
+      btn.textContent = 'Направление кружева: справа налево';
+    } else {
+      grp.removeAttribute('transform');
+      btn.textContent = 'Направление кружева: слева направо';
+    }
+  }
+
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+</script>
+</body>
+</html>
